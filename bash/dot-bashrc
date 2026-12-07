@@ -4,6 +4,7 @@
 export BROWSER=librewolf
 export EDITOR=nvim
 export PATH="$HOME/.opencode/bin:$PATH"
+export PATH="$PATH:."
 
 # Aliases
 alias ls='ls -hF --color=auto'
