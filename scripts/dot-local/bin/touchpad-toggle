@@ -1,0 +1,18 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+# toggle-touchpad was added after niri 26.04. It is available in niri-git
+# and in newer niri releases, but not in the current stable package.
+if ! niri msg version >/dev/null 2>&1; then
+    printf 'touchpad-toggle: niri is not running\n' >&2
+    exit 1
+fi
+
+if ! niri msg action toggle-touchpad --help >/dev/null 2>&1; then
+    printf 'touchpad-toggle: this niri has no toggle-touchpad action\n' >&2
+    exit 1
+fi
+
+# Toggle the touchpad through niri's IPC socket. The state lives in niri
+# and resets when niri restarts.
+niri msg action toggle-touchpad

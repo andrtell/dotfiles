@@ -30,7 +30,7 @@ dotfiles/
 │       └── niri/           # → ~/.config/niri/ (includes cfg/*.kdl)
 └── scripts/
     └── dot-local/
-        └── bin/            # → ~/.local/bin/ (dotctl, kitty-theme)
+        └── bin/            # → ~/.local/bin/ (dotctl, kitty-theme, touchpad-toggle)
 ```
 
 Rules:
