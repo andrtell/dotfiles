@@ -1,0 +1,96 @@
+#!/usr/bin/env bash
+#
+# stowctl - small wrapper around GNU stow for this dotfiles repository.
+#
+# Usage: stowctl <command> [arguments]
+#
+# Commands are implemented as cmd_<name> functions and registered in main().
+
+set -euo pipefail
+
+# Directory containing this script; used so it can be run from anywhere.
+script_dir="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
+
+# stow target; override with STOW_TARGET if needed.
+stow_target="${STOW_TARGET:-$HOME}"
+
+usage() {
+    cat <<EOF
+Usage: $(basename "$0") <command> [arguments]
+
+Commands:
+  add <package>...        Symlink one or more packages into $stow_target
+  simulate <package>...   Show what add would do, without changing anything
+
+Options:
+  -h, --help         Show this help
+
+Examples:
+  $(basename "$0") add bash
+EOF
+}
+
+# Verify that every argument names a package directory in this repository.
+require_packages() {
+    local package
+
+    if (($# == 0)); then
+        printf 'error: at least one package is required\n' >&2
+        usage >&2
+        return 1
+    fi
+
+    for package in "$@"; do
+        if [[ ! -d "$script_dir/$package" ]]; then
+            printf 'error: no such package: %s\n' "$package" >&2
+            printf 'available packages:\n' >&2
+            find "$script_dir" -mindepth 1 -maxdepth 1 -type d -not -name '.*' \
+                -printf '  %f\n' | sort >&2
+            return 1
+        fi
+    done
+}
+
+# Run stow against the configured target, forwarding any extra stow options.
+run_stow() {
+    stow --dotfiles --target="$stow_target" "$@"
+}
+
+cmd_add() {
+    require_packages "$@"
+    run_stow "$@"
+}
+
+cmd_simulate() {
+    require_packages "$@"
+    run_stow --simulate --verbose=2 "$@"
+}
+
+main() {
+    if (($# == 0)); then
+        usage >&2
+        return 1
+    fi
+
+    local command="$1"
+    shift
+
+    case "$command" in
+        add)
+            cmd_add "$@"
+            ;;
+        simulate)
+            cmd_simulate "$@"
+            ;;
+        -h | --help | help)
+            usage
+            ;;
+        *)
+            printf 'error: unknown command: %s\n' "$command" >&2
+            usage >&2
+            return 1
+            ;;
+    esac
+}
+
+main "$@"
