@@ -20,7 +20,7 @@ Example use:
 
 ## Scripts
 
-This repo comes with a few utilty scripts.
+This repo comes with a few utility scripts.
 
 `dotctl` is a small wrapper around GNU Stow:
 
@@ -39,6 +39,5 @@ Examples:
 `install-jetbrains-mono` download and install the latest JetBrains Mono release.
 
 `kitty-theme` pick a kitty theme.
-
 
 See [`AGENTS.md`](AGENTS.md) for detailed conventions.
