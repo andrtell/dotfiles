@@ -8,8 +8,11 @@
 
 set -euo pipefail
 
-# Directory containing this script; used so it can be run from anywhere.
-script_dir="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
+# Resolve symlinks so this works when invoked from PATH as well as in-place.
+script_path="$(readlink -f -- "${BASH_SOURCE[0]}")"
+
+# Repository root, four levels up from scripts/dot-local/bin.
+repo_dir="$(cd -- "$(dirname -- "$script_path")/../../../.." && pwd)"
 
 # stow target; override with STOW_TARGET if needed.
 stow_target="${STOW_TARGET:-$HOME}"
@@ -41,10 +44,10 @@ require_packages() {
     fi
 
     for package in "$@"; do
-        if [[ ! -d "$script_dir/$package" ]]; then
+        if [[ ! -d "$repo_dir/$package" ]]; then
             printf 'error: no such package: %s\n' "$package" >&2
             printf 'available packages:\n' >&2
-            find "$script_dir" -mindepth 1 -maxdepth 1 -type d -not -name '.*' \
+            find "$repo_dir" -mindepth 1 -maxdepth 1 -type d -not -name '.*' \
                 -printf '  %f\n' | sort >&2
             return 1
         fi

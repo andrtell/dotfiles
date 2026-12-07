@@ -40,6 +40,12 @@ Rules:
 - Host-specific or optional bundles get their own package (e.g. `work`, `linux`, `macos`);
   do not fork files that are otherwise shared.
 
+## Scripts
+
+Repo-management executables live in the `scripts` package under `scripts/dot-local/bin/`,
+which Stow links into `~/.local/bin` (already on `PATH`). `stowctl` lives there too, so it
+must keep working when invoked through its installed symlink.
+
 ## Installing / refreshing
 
 Always pass `--dotfiles`; without it Stow would create literal `dot-*` symlinks.
