@@ -27,6 +27,9 @@ dotfiles/
 ├── kitty/
 │   └── dot-config/
 │       └── kitty/          # → ~/.config/kitty/
+├── mpv/
+│   └── dot-config/
+│       └── mpv/            # → ~/.config/mpv/ (mpv.conf)
 ├── niri/
 │   └── dot-config/
 │       └── niri/           # → ~/.config/niri/ (includes cfg/*.kdl)
