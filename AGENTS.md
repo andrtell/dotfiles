@@ -33,9 +33,12 @@ dotfiles/
 ├── nvim/
 │   └── dot-config/
 │       └── nvim/           # → ~/.config/nvim/ (init.lua, lua/config/*.lua, lsp/*.lua)
-└── scripts/
-    └── dot-local/
-        └── bin/            # → ~/.local/bin/ (dotctl, kitty-theme, touchpad-toggle)
+├── scripts/
+│   └── dot-local/
+│       └── bin/            # → ~/.local/bin/ (dotctl, kitty-theme, touchpad-toggle)
+└── xdg/
+    └── dot-config/
+        └── user-dirs.dirs  # → ~/.config/user-dirs.dirs
 ```
 
 Rules:
