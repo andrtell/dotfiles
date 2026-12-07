@@ -1,19 +1,8 @@
-# dotfiles
+# Dotfiles
 
-Personal configuration files, installed with [GNU Stow](https://www.gnu.org/software/stow/).
+Personal configuration files, managed with [GNU Stow](https://www.gnu.org/software/stow/).
 
-Each top-level directory is a Stow package that mirrors a tree inside `$HOME`. Dotfiles are
-stored with a `dot-` prefix instead of a literal `.`, which Stow's `--dotfiles` option
-translates during installation (e.g. `bash/dot-bashrc` → `~/.bashrc`).
-
-```
-bash/
-└── dot-bashrc            # → ~/.bashrc
-scripts/
-└── dot-local/bin/       # → ~/.local/bin/ (contains dotctl)
-```
-
-## Installing GNU Stow
+## GNU Stow
 
 On Arch Linux:
 
@@ -21,45 +10,36 @@ On Arch Linux:
 sudo pacman -S stow
 ```
 
-## Usage
-
-Requires GNU Stow. From the repository root:
+Example use:
 
 ```sh
-# install one package
-stow --dotfiles --no-folding --target="$HOME" bash
+# Example: create symlinks for files in the package bash
 
-# preview, refresh, or remove
-stow --dotfiles --no-folding --target="$HOME" --simulate --verbose bash
-stow --dotfiles --no-folding --target="$HOME" --restow bash
-stow --dotfiles --no-folding --target="$HOME" --delete bash
+> stow --dotfiles --no-folding --target="$HOME" bash
 ```
 
-`--no-folding` keeps directories such as `~/.config/kitty` real, so runtime files created
-by tools (theme includes, caches) don't end up inside the repository. `dotctl` always
-passes it.
+## Scripts
 
-Or use `dotctl`, a small wrapper in this repo:
+This repo comes with a few utilty scripts.
 
-```sh
-./scripts/dot-local/bin/dotctl link scripts   # installs dotctl into ~/.local/bin
-dotctl link bash                              # symlink a package
-dotctl simulate bash                          # show what link would do
-dotctl status                                 # list packages and their status
+`dotctl` is a small wrapper around GNU Stow:
+
+```sh   
+# symlink dotctl and other scripts into ~/.local/bin
+
+> ./scripts/dot-local/bin/dotctl link scripts
+
+# example: list repo packages
+
+> dotctl list
 ```
-
-`dotctl` uses `$HOME` as the target; set `STOW_TARGET` to override it.
-
-### Fonts
 
 `install-jetbrains-mono` downloads the latest JetBrains Mono release and installs its TTFs
 into `~/.local/share/fonts/jetbrains-mono`, then refreshes the font cache:
 
 ```sh
-install-jetbrains-mono
+> install-jetbrains-mono
 ```
-
-### Kitty theme
 
 `kitty-theme` picks a color theme from kitty's built-in collection with fzf and applies it
 to all running instances:
@@ -68,22 +48,5 @@ to all running instances:
 kitty-theme             # pick interactively
 kitty-theme "One Dark"  # apply a theme by name
 ```
-
-The chosen palette is copied to `current-theme.conf`, which `kitty.conf` includes through
-`themes.conf`; the repository itself stays unchanged. The first interactive run downloads
-kitty's theme collection if it isn't cached yet.
-
-## Adding files
-
-Create the file under the owning package with the `dot-` prefix, then re-stow:
-
-```sh
-mkdir -p git/dot-config/git
-$EDITOR git/dot-config/git/config   # → ~/.config/git/config
-dotctl link git                     # or: stow --dotfiles --no-folding -t ~ --restow git
-```
-
-Stow refuses to overwrite existing real files in `$HOME`; move an existing file into the
-repo first (or use `--adopt` and review `git diff`).
 
 See [`AGENTS.md`](AGENTS.md) for detailed conventions.
