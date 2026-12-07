@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 #
-# stowctl - small wrapper around GNU stow for this dotfiles repository.
+# dotctl - small wrapper around GNU stow for this dotfiles repository.
 #
-# Usage: stowctl <command> [arguments]
+# Usage: dotctl <command> [arguments]
 #
 # Commands are implemented as cmd_<name> functions and registered in main().
 

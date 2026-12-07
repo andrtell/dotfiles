@@ -10,7 +10,7 @@ translates during installation (e.g. `bash/dot-bashrc` → `~/.bashrc`).
 bash/
 └── dot-bashrc            # → ~/.bashrc
 scripts/
-└── dot-local/bin/       # → ~/.local/bin/ (contains stowctl)
+└── dot-local/bin/       # → ~/.local/bin/ (contains dotctl)
 ```
 
 ## Installing GNU Stow
@@ -36,19 +36,19 @@ stow --dotfiles --no-folding --target="$HOME" --delete bash
 ```
 
 `--no-folding` keeps directories such as `~/.config/kitty` real, so runtime files created
-by tools (theme includes, caches) don't end up inside the repository. `stowctl` always
+by tools (theme includes, caches) don't end up inside the repository. `dotctl` always
 passes it.
 
-Or use `stowctl`, a small wrapper in this repo:
+Or use `dotctl`, a small wrapper in this repo:
 
 ```sh
-./scripts/dot-local/bin/stowctl link scripts   # installs stowctl into ~/.local/bin
-stowctl link bash                              # symlink a package
-stowctl simulate bash                          # show what link would do
-stowctl status                                 # list packages and their status
+./scripts/dot-local/bin/dotctl link scripts   # installs dotctl into ~/.local/bin
+dotctl link bash                              # symlink a package
+dotctl simulate bash                          # show what link would do
+dotctl status                                 # list packages and their status
 ```
 
-`stowctl` uses `$HOME` as the target; set `STOW_TARGET` to override it.
+`dotctl` uses `$HOME` as the target; set `STOW_TARGET` to override it.
 
 ### Fonts
 
@@ -80,7 +80,7 @@ Create the file under the owning package with the `dot-` prefix, then re-stow:
 ```sh
 mkdir -p git/dot-config/git
 $EDITOR git/dot-config/git/config   # → ~/.config/git/config
-stowctl link git                    # or: stow --dotfiles --no-folding -t ~ --restow git
+dotctl link git                     # or: stow --dotfiles --no-folding -t ~ --restow git
 ```
 
 Stow refuses to overwrite existing real files in `$HOME`; move an existing file into the

@@ -43,7 +43,7 @@ Rules:
 ## Scripts
 
 Repo-management executables live in the `scripts` package under `scripts/dot-local/bin/`,
-which Stow links into `~/.local/bin` (already on `PATH`). `stowctl` lives there too, so it
+which Stow links into `~/.local/bin` (already on `PATH`). `dotctl` lives there too, so it
 must keep working when invoked through its installed symlink.
 
 ## Installing / refreshing
@@ -77,6 +77,6 @@ top-level directories, and skip non-packages such as `AGENTS.md` — the glob ha
 - Stow refuses to overwrite existing real files in the target. When replacing a file that
   already exists in `$HOME`, move it into the repo first, then `--restow`.
 - Do not commit symlinks that point outside the repository.
-- Stow with `--no-folding` (as `stowctl` does) so directories are created for real; tools
+- Stow with `--no-folding` (as `dotctl` does) so directories are created for real; tools
   that write runtime files under config directories must not write into the repository.
 - Update this document when the layout or install workflow changes.
