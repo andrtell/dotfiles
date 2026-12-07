@@ -1,0 +1,13 @@
+#!/usr/bin/env bash
+
+CONFIG_FILE="$XDG_CONFIG_HOME/niri/cfg/input.kdl"
+
+if grep -A1 'toggle-touchpad' "$CONFIG_FILE" | grep -q '^\s*// off'; then
+    sed -i '/toggle-touchpad/{n;s#// off#off#}' "$CONFIG_FILE"
+    notify-send -t 1000 "Touchpad OFF"
+else
+    sed -i '/toggle-touchpad/{n;s#^\s*off#// off#}' "$CONFIG_FILE"
+    notify-send -t 1000 "Touchpad ON"
+fi
+
+niri msg action load-config-file
