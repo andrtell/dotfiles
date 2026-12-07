@@ -46,6 +46,6 @@ Examples:
 
 `kitty-theme` pick a kitty theme.
 
-`touchpad-toggle` toggle the laptop touchpad via niri.
+`tp-toggle` toggles the laptop touchpad via niri.
 
 See [`AGENTS.md`](AGENTS.md) for detailed conventions.
