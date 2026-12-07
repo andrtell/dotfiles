@@ -1,0 +1,61 @@
+# dotfiles
+
+Personal configuration files, installed with [GNU Stow](https://www.gnu.org/software/stow/).
+
+Each top-level directory is a Stow package that mirrors a tree inside `$HOME`. Dotfiles are
+stored with a `dot-` prefix instead of a literal `.`, which Stow's `--dotfiles` option
+translates during installation (e.g. `bash/dot-bashrc` → `~/.bashrc`).
+
+```
+bash/
+└── dot-bashrc            # → ~/.bashrc
+scripts/
+└── dot-local/bin/       # → ~/.local/bin/ (contains stowctl)
+```
+
+## Installing GNU Stow
+
+On Arch Linux:
+
+```sh
+sudo pacman -S stow
+```
+
+## Usage
+
+Requires GNU Stow. From the repository root:
+
+```sh
+# install one package
+stow --dotfiles --target="$HOME" bash
+
+# preview, refresh, or remove
+stow --dotfiles --target="$HOME" --simulate --verbose bash
+stow --dotfiles --target="$HOME" --restow bash
+stow --dotfiles --target="$HOME" --delete bash
+```
+
+Or use `stowctl`, a small wrapper in this repo:
+
+```sh
+./scripts/dot-local/bin/stowctl add scripts   # installs stowctl into ~/.local/bin
+stowctl add bash                              # symlink a package
+stowctl simulate bash                         # show what add would do
+```
+
+`stowctl` uses `$HOME` as the target; set `STOW_TARGET` to override it.
+
+## Adding files
+
+Create the file under the owning package with the `dot-` prefix, then re-stow:
+
+```sh
+mkdir -p git/dot-config/git
+$EDITOR git/dot-config/git/config   # → ~/.config/git/config
+stowctl add git                     # or: stow --dotfiles -t ~ --restow git
+```
+
+Stow refuses to overwrite existing real files in `$HOME`; move an existing file into the
+repo first (or use `--adopt` and review `git diff`).
+
+See [`AGENTS.md`](AGENTS.md) for detailed conventions.
