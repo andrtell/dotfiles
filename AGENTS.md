@@ -44,6 +44,10 @@ dotfiles/
         └── user-dirs.dirs  # → ~/.config/user-dirs.dirs
 ```
 
+`.gitignore` and `.editorconfig` at the repository root are not packages. The root
+`.editorconfig` styles files in this repository; the `editorconfig` package is what installs
+`~/.editorconfig` for other projects.
+
 Rules:
 
 - Do **not** create a dotfile as `.foo` in this repo.
@@ -103,6 +107,8 @@ stow --dotfiles --no-folding --target="$HOME" */
 (`*/` expands to package names only; `AGENTS.md` and `README.md` are skipped by the glob.
 Verify with `--simulate` first if the repo has other top-level directories.)
 
+`dotctl link-all` links the same package directories, without the glob.
+
 ## Renaming or removing files
 
 Stow does not clean up after itself. After renaming or deleting files in a package:
@@ -117,9 +123,13 @@ Never commit files that tools create at runtime. Known cases:
 
 - `~/.config/kitty/themes.conf`, `~/.config/kitty/current-theme.conf`, and `*.bak` copies
   written by kitty's theme kitten and `kitty-theme`.
-- `~/.config/nvim/nvim-pack-lock.json` is the intentional exception: `vim.pack` writes it,
+- `~/.config/nvim/nvim-pack-lock.json` is an intentional exception: `vim.pack` writes it,
   but it is tracked so plugin revisions are reproducible. It is Stowed, so writes go through
   the symlink into this repo.
+- `~/.config/user-dirs.dirs` is another intentional exception: `xdg-user-dirs-update` writes
+  it, but it is tracked so the `~/files/xdg` layout is reproducible. That tool rewrites the
+  file by renaming over it, so a rewrite replaces the symlink with a regular file; merge it
+  into the package, delete the copy, and run `dotctl link xdg` again.
 - Caches under `~/.cache/` and editor swap/backup files.
 
 `--no-folding` keeps these next to the symlinks instead of inside the repo.
