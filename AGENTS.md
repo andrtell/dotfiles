@@ -30,7 +30,7 @@ dotfiles/
 │       └── niri/           # → ~/.config/niri/ (includes cfg/*.kdl)
 └── scripts/
     └── dot-local/
-        └── bin/            # → ~/.local/bin/ (dotctl, kitty-theme, install-jetbrains-mono)
+        └── bin/            # → ~/.local/bin/ (dotctl, kitty-theme)
 ```
 
 Rules:
@@ -102,7 +102,6 @@ Never commit files that tools create at runtime. Known cases:
 
 - `~/.config/kitty/themes.conf`, `~/.config/kitty/current-theme.conf`, and `*.bak` copies
   written by kitty's theme kitten and `kitty-theme`.
-- `~/.local/share/fonts/jetbrains-mono`, installed by `install-jetbrains-mono`.
 - Caches under `~/.cache/` and editor swap/backup files.
 
 `--no-folding` keeps these next to the symlinks instead of inside the repo.

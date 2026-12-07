@@ -36,8 +36,6 @@ Examples:
 > dotctl list
 ```
 
-`install-jetbrains-mono` download and install the latest JetBrains Mono release.
-
 `kitty-theme` pick a kitty theme.
 
 See [`AGENTS.md`](AGENTS.md) for detailed conventions.
