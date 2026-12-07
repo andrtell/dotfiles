@@ -77,4 +77,6 @@ top-level directories, and skip non-packages such as `AGENTS.md` — the glob ha
 - Stow refuses to overwrite existing real files in the target. When replacing a file that
   already exists in `$HOME`, move it into the repo first, then `--restow`.
 - Do not commit symlinks that point outside the repository.
+- Stow with `--no-folding` (as `stowctl` does) so directories are created for real; tools
+  that write runtime files under config directories must not write into the repository.
 - Update this document when the layout or install workflow changes.

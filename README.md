@@ -27,13 +27,17 @@ Requires GNU Stow. From the repository root:
 
 ```sh
 # install one package
-stow --dotfiles --target="$HOME" bash
+stow --dotfiles --no-folding --target="$HOME" bash
 
 # preview, refresh, or remove
-stow --dotfiles --target="$HOME" --simulate --verbose bash
-stow --dotfiles --target="$HOME" --restow bash
-stow --dotfiles --target="$HOME" --delete bash
+stow --dotfiles --no-folding --target="$HOME" --simulate --verbose bash
+stow --dotfiles --no-folding --target="$HOME" --restow bash
+stow --dotfiles --no-folding --target="$HOME" --delete bash
 ```
+
+`--no-folding` keeps directories such as `~/.config/kitty` real, so runtime files created
+by tools (theme includes, caches) don't end up inside the repository. `stowctl` always
+passes it.
 
 Or use `stowctl`, a small wrapper in this repo:
 
@@ -55,6 +59,20 @@ into `~/.local/share/fonts/jetbrains-mono`, then refreshes the font cache:
 install-jetbrains-mono
 ```
 
+### Kitty theme
+
+`kitty-mode` switches the terminal between the bundled light and dark palettes and updates
+running kitty instances immediately:
+
+```sh
+kitty-mode          # toggle
+kitty-mode dark
+kitty-mode light
+```
+
+The palettes live in `themes/` in the `kitty` package. `kitty.conf` includes `themes.conf`,
+which kitty's theme kitten populates on first use.
+
 ## Adding files
 
 Create the file under the owning package with the `dot-` prefix, then re-stow:
@@ -62,7 +80,7 @@ Create the file under the owning package with the `dot-` prefix, then re-stow:
 ```sh
 mkdir -p git/dot-config/git
 $EDITOR git/dot-config/git/config   # → ~/.config/git/config
-stowctl link git                    # or: stow --dotfiles -t ~ --restow git
+stowctl link git                    # or: stow --dotfiles --no-folding -t ~ --restow git
 ```
 
 Stow refuses to overwrite existing real files in `$HOME`; move an existing file into the

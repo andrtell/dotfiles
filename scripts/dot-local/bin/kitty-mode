@@ -1,0 +1,70 @@
+#!/usr/bin/env bash
+#
+# kitty-mode - switch kitty between the light and dark dotfiles themes.
+
+set -euo pipefail
+
+config_dir="${KITTY_CONFIG_DIRECTORY:-${XDG_CONFIG_HOME:-$HOME/.config}/kitty}"
+current_theme="$config_dir/current-theme.conf"
+
+usage() {
+    cat <<EOF
+Usage: $(basename "$0") [light|dark|toggle]
+
+Switch the kitty color theme. With no argument, toggle between light and dark.
+EOF
+}
+
+theme_name() {
+    case "$1" in
+        light) printf 'dotfiles-light' ;;
+        dark) printf 'dotfiles-dark' ;;
+    esac
+}
+
+# Work out the current mode from the background color of the active theme.
+current_mode() {
+    local background r g b
+
+    background="$(grep -m1 -oE '^[[:space:]]*background[[:space:]]+#[0-9a-fA-F]{6}' "$current_theme" 2>/dev/null | grep -oE '#[0-9a-fA-F]{6}' || true)"
+
+    if [[ -z "$background" ]]; then
+        printf 'dark'
+        return
+    fi
+
+    r=$((16#${background:1:2}))
+    g=$((16#${background:3:2}))
+    b=$((16#${background:5:2}))
+
+    if (((r * 299 + g * 587 + b * 114) / 1000 >= 128)); then
+        printf 'light'
+    else
+        printf 'dark'
+    fi
+}
+
+apply_mode() {
+    kitty +kitten themes --config-file-name=themes.conf --reload-in=all "$(theme_name "$1")"
+}
+
+case "${1:-toggle}" in
+    light | dark)
+        apply_mode "$1"
+        ;;
+    toggle)
+        if [[ "$(current_mode)" == light ]]; then
+            apply_mode dark
+        else
+            apply_mode light
+        fi
+        ;;
+    -h | --help)
+        usage
+        ;;
+    *)
+        printf 'error: unknown mode: %s\n' "$1" >&2
+        usage >&2
+        exit 1
+        ;;
+esac

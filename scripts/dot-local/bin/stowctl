@@ -62,7 +62,7 @@ require_packages() {
 
 # Run stow against the configured target, forwarding any extra stow options.
 run_stow() {
-    stow --dotfiles --dir="$repo_dir" --target="$stow_target" "$@"
+    stow --dotfiles --no-folding --dir="$repo_dir" --target="$stow_target" "$@"
 }
 
 cmd_link() {
