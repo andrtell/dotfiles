@@ -61,17 +61,17 @@ install-jetbrains-mono
 
 ### Kitty theme
 
-`kitty-mode` switches the terminal between the bundled light and dark palettes and updates
-running kitty instances immediately:
+`kitty-theme` picks a color theme from kitty's built-in collection with fzf and applies it
+to all running instances:
 
 ```sh
-kitty-mode          # toggle
-kitty-mode dark
-kitty-mode light
+kitty-theme             # pick interactively
+kitty-theme "One Dark"  # apply a theme by name
 ```
 
-The palettes live in `themes/` in the `kitty` package. `kitty.conf` includes `themes.conf`,
-which kitty's theme kitten populates on first use.
+The chosen palette is copied to `current-theme.conf`, which `kitty.conf` includes through
+`themes.conf`; the repository itself stays unchanged. The first interactive run downloads
+kitty's theme collection if it isn't cached yet.
 
 ## Adding files
 

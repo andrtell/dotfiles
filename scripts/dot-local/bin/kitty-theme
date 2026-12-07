@@ -1,0 +1,68 @@
+#!/usr/bin/env bash
+#
+# kitty-theme - pick a kitty color theme with fzf and apply it.
+
+set -euo pipefail
+
+config_dir="${KITTY_CONFIG_DIRECTORY:-${XDG_CONFIG_HOME:-$HOME/.config}/kitty}"
+cache_dir="${XDG_CACHE_HOME:-$HOME/.cache}/kitty"
+themes_zip="$cache_dir/kitty-themes.zip"
+
+usage() {
+    cat <<EOF
+Usage: $(basename "$0") [theme]
+
+Pick a theme from kitty's built-in collection with fzf and apply it, or apply
+the named theme directly. The selection is written to $config_dir/current-theme.conf
+and all running kitty instances are reloaded.
+EOF
+}
+
+for dependency in kitty fzf unzip; do
+    if ! command -v "$dependency" >/dev/null 2>&1; then
+        printf 'error: %s is required\n' "$dependency" >&2
+        exit 1
+    fi
+done
+
+ensure_theme_collection() {
+    if [[ -f "$themes_zip" ]]; then
+        return 0
+    fi
+
+    printf 'Downloading the kitty theme collection...\n' >&2
+    if ! kitty +kitten themes --dump-theme Default >/dev/null; then
+        printf 'error: could not download the kitty theme collection\n' >&2
+        exit 1
+    fi
+}
+
+list_themes() {
+    unzip -p "$themes_zip" '*/themes.json' \
+        | grep -o '"name":[[:space:]]*"[^"]*"' \
+        | sed -e 's/^"name":[[:space:]]*"//' -e 's/"$//' \
+        | sort -u
+}
+
+apply_theme() {
+    kitty +kitten themes --config-file-name=themes.conf --reload-in=all "$1"
+}
+
+case "${1-}" in
+    -h | --help)
+        usage
+        ;;
+    "")
+        ensure_theme_collection
+
+        selection="$(list_themes | fzf --prompt='kitty theme> ' --height=60% --reverse --exact)" || exit 0
+        if [[ -z "$selection" ]]; then
+            exit 0
+        fi
+
+        apply_theme "$selection"
+        ;;
+    *)
+        apply_theme "$1"
+        ;;
+esac
