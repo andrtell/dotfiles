@@ -9,24 +9,20 @@ indent_style = space
 indent_size = 4
 tab_width = 8
 
-[*.{lua,json,jsonc,ocaml,ml,mli,scheme,scm,yml,yaml}]
+[*.{md,diff,patch}]
+trim_trailing_whitespace = false
+
+[*.{lua,json,jsonc,yml,yaml}]
 indent_size = 2
 
-[*.{adb,ads}]
-indent_size = 3
-
-[*.mojo]
-indent_size = 4
-tab_width = 4
-
-[*.{go,mk}]
+[*.go]
 indent_style = tab
-indent_size = unset
+indent_size = tab
 tab_width = 8
 
-[Makefile]
+[{Makefile,makefile,GNUmakefile,*.mk}]
 indent_style = tab
-indent_size = unset
+indent_size = tab
 tab_width = 8
 
 [*.lua]
