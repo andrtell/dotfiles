@@ -1,0 +1,11 @@
+# Editor and OS noise
+*~
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+
+# Backup and merge artifacts
+*.bak
+*.orig
+*.rej
