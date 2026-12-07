@@ -38,9 +38,9 @@ stow --dotfiles --target="$HOME" --delete bash
 Or use `stowctl`, a small wrapper in this repo:
 
 ```sh
-./scripts/dot-local/bin/stowctl add scripts   # installs stowctl into ~/.local/bin
-stowctl add bash                              # symlink a package
-stowctl simulate bash                         # show what add would do
+./scripts/dot-local/bin/stowctl link scripts   # installs stowctl into ~/.local/bin
+stowctl link bash                              # symlink a package
+stowctl simulate bash                          # show what link would do
 ```
 
 `stowctl` uses `$HOME` as the target; set `STOW_TARGET` to override it.
@@ -52,7 +52,7 @@ Create the file under the owning package with the `dot-` prefix, then re-stow:
 ```sh
 mkdir -p git/dot-config/git
 $EDITOR git/dot-config/git/config   # → ~/.config/git/config
-stowctl add git                     # or: stow --dotfiles -t ~ --restow git
+stowctl link git                    # or: stow --dotfiles -t ~ --restow git
 ```
 
 Stow refuses to overwrite existing real files in `$HOME`; move an existing file into the

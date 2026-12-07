@@ -11,8 +11,8 @@ set -euo pipefail
 # Resolve symlinks so this works when invoked from PATH as well as in-place.
 script_path="$(readlink -f -- "${BASH_SOURCE[0]}")"
 
-# Repository root, four levels up from scripts/dot-local/bin.
-repo_dir="$(cd -- "$(dirname -- "$script_path")/../../../.." && pwd)"
+# Repository root, three levels up from scripts/dot-local/bin.
+repo_dir="$(cd -- "$(dirname -- "$script_path")/../../.." && pwd)"
 
 # stow target; override with STOW_TARGET if needed.
 stow_target="${STOW_TARGET:-$HOME}"
@@ -22,14 +22,14 @@ usage() {
 Usage: $(basename "$0") <command> [arguments]
 
 Commands:
-  add <package>...        Symlink one or more packages into $stow_target
-  simulate <package>...   Show what add would do, without changing anything
+  link <package>...       Symlink one or more packages into $stow_target
+  simulate <package>...   Show what link would do, without changing anything
 
 Options:
   -h, --help         Show this help
 
 Examples:
-  $(basename "$0") add bash
+  $(basename "$0") link bash
 EOF
 }
 
@@ -56,10 +56,10 @@ require_packages() {
 
 # Run stow against the configured target, forwarding any extra stow options.
 run_stow() {
-    stow --dotfiles --target="$stow_target" "$@"
+    stow --dotfiles --dir="$repo_dir" --target="$stow_target" "$@"
 }
 
-cmd_add() {
+cmd_link() {
     require_packages "$@"
     run_stow "$@"
 }
@@ -79,8 +79,8 @@ main() {
     shift
 
     case "$command" in
-        add)
-            cmd_add "$@"
+        link)
+            cmd_link "$@"
             ;;
         simulate)
             cmd_simulate "$@"
