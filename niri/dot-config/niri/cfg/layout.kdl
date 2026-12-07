@@ -1,0 +1,30 @@
+layout {
+    gaps 5
+    always-center-single-column
+    center-focused-column "always"
+
+    background-color "#191919"
+
+    preset-column-widths {
+        proportion 0.33333
+        proportion 0.5
+        proportion 0.66667
+    }
+
+    default-column-width { proportion 0.5; }
+
+    struts {}
+
+    border {
+        off
+    }
+
+    shadow {
+        off
+    }
+
+    focus-ring {
+        width 2
+        active-color "#7a7a7a"
+    }
+}

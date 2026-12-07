@@ -1,0 +1,20 @@
+input {
+    mod-key "Alt"
+
+    keyboard {
+        repeat-delay 195
+        repeat-rate 47
+        xkb {
+            layout "us,se"
+            options "ctrl:nocaps,grp:win_space_toggle"
+        }
+    }
+
+    touchpad {
+        tap
+        natural-scroll
+    }
+
+    focus-follows-mouse
+    workspace-auto-back-and-forth
+}
