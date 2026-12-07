@@ -24,7 +24,7 @@ Usage: $(basename "$0") <command> [arguments]
 Commands:
   link <package>...       Symlink one or more packages into $stow_target
   simulate <package>...   Show what link would do, without changing anything
-  status [package]...     Show whether packages are currently linked
+  list [package]...       Show packages and whether they are currently linked
 
 Options:
   -h, --help         Show this help
@@ -91,7 +91,7 @@ package_status() {
     fi
 }
 
-cmd_status() {
+cmd_list() {
     local packages=()
     local package status
 
@@ -128,8 +128,8 @@ main() {
         simulate)
             cmd_simulate "$@"
             ;;
-        status)
-            cmd_status "$@"
+        list)
+            cmd_list "$@"
             ;;
         -h | --help | help)
             usage
