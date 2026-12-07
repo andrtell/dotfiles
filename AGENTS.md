@@ -69,9 +69,13 @@ through their installed symlink; resolve the script path before deriving the rep
 
 ```sh
 dotctl link <package>      # symlink a package into $HOME
-dotctl simulate <package>  # show what link would do
+dotctl link-all            # symlink every package
+dotctl unlink <package>    # remove a package's symlinks
 dotctl list [package]...   # show packages and whether they are linked
 ```
+
+`unlink` removes the symlinks, but with `--no-folding` Stow leaves the target directories
+behind; remove any empty ones manually if you want a clean uninstall.
 
 After adding or renaming a script, run `dotctl link scripts` so `~/.local/bin` points at the
 new file.
@@ -127,7 +131,6 @@ Before committing, verify the affected package:
 ```sh
 bash -n scripts/dot-local/bin/*                        # shell syntax
 niri validate --config niri/dot-config/niri/config.kdl # niri config
-dotctl simulate <package>                              # stow plan
 dotctl list <package>                                  # expected status
 ```
 

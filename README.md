@@ -31,6 +31,14 @@ Examples:
 
 > ./scripts/dot-local/bin/dotctl link scripts
 
+# example: link every package
+
+> dotctl link-all
+
+# example: remove a package's symlinks
+
+> dotctl unlink bash
+
 # example: list repo packages
 
 > dotctl list

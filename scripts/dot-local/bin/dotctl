@@ -22,9 +22,12 @@ usage() {
 Usage: $(basename "$0") <command> [arguments]
 
 Commands:
-  link <package>...       Symlink one or more packages into $stow_target
-  simulate <package>...   Show what link would do, without changing anything
   list [package]...       Show packages and whether they are currently linked
+
+  link <package>...       Symlink one or more packages into $stow_target
+  unlink <package>...     Remove the symlinks for one or more packages
+
+  link-all                Symlink every package into $stow_target
 
 Options:
   -h, --help         Show this help
@@ -70,9 +73,27 @@ cmd_link() {
     run_stow "$@"
 }
 
-cmd_simulate() {
+cmd_link_all() {
+    local packages=()
+
+    if (($#)); then
+        printf 'error: link-all takes no arguments\n' >&2
+        return 1
+    fi
+
+    mapfile -t packages < <(list_packages)
+
+    if ((${#packages[@]} == 0)); then
+        printf 'error: no packages found in %s\n' "$repo_dir" >&2
+        return 1
+    fi
+
+    run_stow "${packages[@]}"
+}
+
+cmd_unlink() {
     require_packages "$@"
-    run_stow --simulate --verbose=2 "$@"
+    run_stow --delete "$@"
 }
 
 # Report one package's state without touching the filesystem.
@@ -125,8 +146,11 @@ main() {
         link)
             cmd_link "$@"
             ;;
-        simulate)
-            cmd_simulate "$@"
+        link-all)
+            cmd_link_all "$@"
+            ;;
+        unlink)
+            cmd_unlink "$@"
             ;;
         list)
             cmd_list "$@"
