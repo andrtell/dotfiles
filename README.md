@@ -24,6 +24,8 @@ This repo comes with a few utilty scripts.
 
 `dotctl` is a small wrapper around GNU Stow:
 
+Examples:
+
 ```sh   
 # symlink dotctl and other scripts into ~/.local/bin
 
@@ -34,19 +36,9 @@ This repo comes with a few utilty scripts.
 > dotctl list
 ```
 
-`install-jetbrains-mono` downloads the latest JetBrains Mono release and installs its TTFs
-into `~/.local/share/fonts/jetbrains-mono`, then refreshes the font cache:
+`install-jetbrains-mono` download and install the latest JetBrains Mono release.
 
-```sh
-> install-jetbrains-mono
-```
+`kitty-theme` pick a kitty theme.
 
-`kitty-theme` picks a color theme from kitty's built-in collection with fzf and applies it
-to all running instances:
-
-```sh
-kitty-theme             # pick interactively
-kitty-theme "One Dark"  # apply a theme by name
-```
 
 See [`AGENTS.md`](AGENTS.md) for detailed conventions.
