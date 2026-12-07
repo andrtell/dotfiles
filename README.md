@@ -46,6 +46,15 @@ stowctl status                                 # list packages and their status
 
 `stowctl` uses `$HOME` as the target; set `STOW_TARGET` to override it.
 
+### Fonts
+
+`install-jetbrains-mono` downloads the latest JetBrains Mono release and installs its TTFs
+into `~/.local/share/fonts/jetbrains-mono`, then refreshes the font cache:
+
+```sh
+install-jetbrains-mono
+```
+
 ## Adding files
 
 Create the file under the owning package with the `dot-` prefix, then re-stow:
