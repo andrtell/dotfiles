@@ -22,6 +22,8 @@ dotfiles/
 │   ├── dot-bashrc          # → ~/.bashrc
 │   ├── dot-bash_profile    # → ~/.bash_profile
 │   └── dot-inputrc         # → ~/.inputrc
+├── editorconfig/
+│   └── dot-editorconfig    # → ~/.editorconfig
 ├── kitty/
 │   └── dot-config/
 │       └── kitty/          # → ~/.config/kitty/

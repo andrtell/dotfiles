@@ -1,0 +1,33 @@
+root = true
+
+[*]
+charset = utf-8
+end_of_line = lf
+insert_final_newline = true
+trim_trailing_whitespace = true
+indent_style = space
+indent_size = 4
+tab_width = 8
+
+[*.{lua,json,jsonc,ocaml,ml,mli,scheme,scm,yml,yaml}]
+indent_size = 2
+
+[*.{adb,ads}]
+indent_size = 3
+
+[*.mojo]
+indent_size = 4
+tab_width = 4
+
+[*.{go,mk}]
+indent_style = tab
+indent_size = unset
+tab_width = 8
+
+[Makefile]
+indent_style = tab
+indent_size = unset
+tab_width = 8
+
+[*.lua]
+max_line_length = 100
