@@ -1,0 +1,30 @@
+#!/bin/env bash
+
+ZAP_HOME="$HOME/zap"
+
+help() {
+    cat <<_EOF
+Move file to the $ZAP_HOME directory.
+
+usage:
+
+  zap <file>
+_EOF
+}
+
+(( $# < 1 )) && {
+    help
+    exit 126
+}
+
+for FILE_PATH in "$@"; do
+    FILE_NAME="${FILE_PATH##*/}"
+    FILE_EXT="${FILE_NAME##*.}"
+    if [[ "$FILE_EXT" == "$FILE_NAME" || -z "$FILE_EXT" ]] ||
+        [[ "$FILE_NAME" == .* && "${FILE_NAME#*.}" != *.* ]]; then
+        FILE_EXT="misc"
+    fi
+    DEST_DIR="$ZAP_HOME/$FILE_EXT/$(/bin/date +'%Y/%m/%d')"
+    mkdir -p "$DEST_DIR"
+    mv "$FILE_PATH" "$DEST_DIR"
+done

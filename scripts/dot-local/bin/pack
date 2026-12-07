@@ -1,0 +1,87 @@
+#!/usr/bin/env bash
+
+deps() {
+    if ! type -p "$1" &> /dev/null
+    then
+        echo "'$1' must be installed to run this script."
+        exit 126
+    fi
+}
+
+deps "yay"
+
+help() {
+    cat <<_EOF
+pack - a friendly wrapper around the 'yay' package manager.
+
+Usage:
+    pack <command> [<argument> ...]
+
+Commands:
+    find <package>      Search the repositories and AUR for a package.
+    list [<package>]    List installed packages (all, or just the given one).
+    add <package>       Install a package.
+    remove <package>    Uninstall a package.
+    show <package>      Show details for a package (local and remote).
+    files <package>     List the files installed by a package.
+    owns <file>         Show which package owns a file.
+    upgrade             Upgrade all installed packages.
+    clean               Remove cached packages that are no longer installed.
+    help                Show this help message.
+
+Examples:
+    pack find ripgrep      Search for 'ripgrep'.
+    pack add ripgrep       Install 'ripgrep'.
+    pack remove ripgrep    Uninstall 'ripgrep'.
+_EOF
+}
+
+(( $# < 1 )) && {
+    help
+    exit 2
+}
+
+case "$1" in
+    help)
+        help
+        ;;
+    find)
+        shift; yay -Ss "$@"
+        ;;
+    list)
+        shift; yay -Q "$@"
+        ;;
+    add)
+        shift; yay -S "$@"
+        ;;
+    remove)
+        shift; yay -R "$@"
+        ;;
+    show)
+        shift;
+        echo "-------"
+        echo " LOCAL "
+        echo "-------"
+        yay -Qi "$@" 2>/dev/null
+        echo "--------"
+        echo " REMOTE"
+        echo "--------"
+        yay -Si "$@"
+        ;;
+    files)
+        shift; yay -Ql "$@"
+        ;;
+    owns)
+        shift; yay -Qo "$@"
+        ;;
+    upgrade)
+        yay -Suy "$@"
+        ;;
+    clean)
+        shift; yay -Sc "$@"
+        ;;
+    *)
+        help
+        exit 2
+        ;;
+esac
