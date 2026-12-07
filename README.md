@@ -41,6 +41,7 @@ Or use `stowctl`, a small wrapper in this repo:
 ./scripts/dot-local/bin/stowctl link scripts   # installs stowctl into ~/.local/bin
 stowctl link bash                              # symlink a package
 stowctl simulate bash                          # show what link would do
+stowctl status                                 # list packages and their status
 ```
 
 `stowctl` uses `$HOME` as the target; set `STOW_TARGET` to override it.

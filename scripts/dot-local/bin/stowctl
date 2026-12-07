@@ -24,6 +24,7 @@ Usage: $(basename "$0") <command> [arguments]
 Commands:
   link <package>...       Symlink one or more packages into $stow_target
   simulate <package>...   Show what link would do, without changing anything
+  status [package]...     Show whether packages are currently linked
 
 Options:
   -h, --help         Show this help
@@ -31,6 +32,12 @@ Options:
 Examples:
   $(basename "$0") link bash
 EOF
+}
+
+# List the package directories in this repository.
+list_packages() {
+    find "$repo_dir" -mindepth 1 -maxdepth 1 -type d -not -name '.*' \
+        -printf '%f\n' | sort
 }
 
 # Verify that every argument names a package directory in this repository.
@@ -47,8 +54,7 @@ require_packages() {
         if [[ ! -d "$repo_dir/$package" ]]; then
             printf 'error: no such package: %s\n' "$package" >&2
             printf 'available packages:\n' >&2
-            find "$repo_dir" -mindepth 1 -maxdepth 1 -type d -not -name '.*' \
-                -printf '  %f\n' | sort >&2
+            list_packages | sed 's/^/  /' >&2
             return 1
         fi
     done
@@ -69,6 +75,43 @@ cmd_simulate() {
     run_stow --simulate --verbose=2 "$@"
 }
 
+# Report one package's state without touching the filesystem.
+package_status() {
+    local package="$1"
+    local output rc=0
+
+    output="$(run_stow --simulate --verbose=1 "$package" 2>&1)" || rc=$?
+
+    if grep -qi 'conflict' <<<"$output"; then
+        printf 'conflict'
+    elif ((rc != 0)); then
+        printf 'error'
+    elif ! grep -qE '^(LINK|UNLINK):' <<<"$output"; then
+        printf 'installed'
+    fi
+}
+
+cmd_status() {
+    local packages=()
+    local package status
+
+    if (($#)); then
+        require_packages "$@"
+        packages=("$@")
+    else
+        mapfile -t packages < <(list_packages)
+    fi
+
+    for package in "${packages[@]}"; do
+        status="$(package_status "$package")"
+        if [[ -n "$status" ]]; then
+            printf '%-20s  %s\n' "$package" "$status"
+        else
+            printf '%s\n' "$package"
+        fi
+    done
+}
+
 main() {
     if (($# == 0)); then
         usage >&2
@@ -84,6 +127,9 @@ main() {
             ;;
         simulate)
             cmd_simulate "$@"
+            ;;
+        status)
+            cmd_status "$@"
             ;;
         -h | --help | help)
             usage
