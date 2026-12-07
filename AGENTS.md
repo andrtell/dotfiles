@@ -30,6 +30,9 @@ dotfiles/
 ├── niri/
 │   └── dot-config/
 │       └── niri/           # → ~/.config/niri/ (includes cfg/*.kdl)
+├── nvim/
+│   └── dot-config/
+│       └── nvim/           # → ~/.config/nvim/ (init.lua, lua/config/*.lua, lsp/*.lua)
 └── scripts/
     └── dot-local/
         └── bin/            # → ~/.local/bin/ (dotctl, kitty-theme, touchpad-toggle)
@@ -104,6 +107,9 @@ Never commit files that tools create at runtime. Known cases:
 
 - `~/.config/kitty/themes.conf`, `~/.config/kitty/current-theme.conf`, and `*.bak` copies
   written by kitty's theme kitten and `kitty-theme`.
+- `~/.config/nvim/nvim-pack-lock.json` is the intentional exception: `vim.pack` writes it,
+  but it is tracked so plugin revisions are reproducible. It is Stowed, so writes go through
+  the symlink into this repo.
 - Caches under `~/.cache/` and editor swap/backup files.
 
 `--no-folding` keeps these next to the symlinks instead of inside the repo.
