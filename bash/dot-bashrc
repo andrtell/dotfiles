@@ -1,12 +1,13 @@
 # ~/.bashrc: interactive shell configuration
 
-# Environment
 export BROWSER=librewolf
 export EDITOR=nvim
+
 export PATH="$HOME/.opencode/bin:$PATH"
 export PATH="$PATH:."
 
-# Aliases
 alias ls='ls -hF --color=auto'
 alias ll='ls -lhF --color=auto'
 alias la='ls -AhF --color=auto'
+
+PS1="\n${PS1-}"
