@@ -26,7 +26,7 @@ This repo comes with a few utility scripts.
 
 Examples:
 
-```sh   
+```sh
 # symlink dotctl and other scripts into ~/.local/bin
 
 > ./scripts/dot-local/bin/dotctl link scripts
