@@ -15,7 +15,7 @@ Example use:
 ```sh
 # Example: create symlinks for files in the package bash
 
-> stow --dotfiles --no-folding --target="$HOME" bash
+> stow --no-folding --target="$HOME" bash
 ```
 
 ## Scripts
@@ -29,7 +29,7 @@ Examples:
 ```sh
 # symlink dotctl and other scripts into ~/.local/bin
 
-> ./scripts/dot-local/bin/dotctl link scripts
+> ./scripts/.local/bin/dotctl link scripts
 
 # example: link every package
 
