@@ -19,28 +19,28 @@ Every top-level directory is a **Stow package**. A package mirrors the tree it s
 ```
 dotfiles/
 ├── bash/
-│   ├── dot-bashrc          # → ~/.bashrc
-│   ├── dot-bash_profile    # → ~/.bash_profile
-│   └── dot-inputrc         # → ~/.inputrc
+│   ├── .bashrc             # → ~/.bashrc
+│   ├── .bash_profile       # → ~/.bash_profile
+│   └── .inputrc            # → ~/.inputrc
 ├── editorconfig/
-│   └── dot-editorconfig    # → ~/.editorconfig
+│   └── .editorconfig       # → ~/.editorconfig
 ├── kitty/
-│   └── dot-config/
+│   └── .config/
 │       └── kitty/          # → ~/.config/kitty/
 ├── mpv/
-│   └── dot-config/
+│   └── .config/
 │       └── mpv/            # → ~/.config/mpv/ (mpv.conf)
 ├── niri/
-│   └── dot-config/
+│   └── .config/
 │       └── niri/           # → ~/.config/niri/ (includes cfg/*.kdl)
 ├── nvim/
-│   └── dot-config/
+│   └── .config/
 │       └── nvim/           # → ~/.config/nvim/ (init.lua, lua/config/*.lua, lsp/*.lua)
 ├── scripts/
-│   └── dot-local/
+│   └── .local/
 │       └── bin/            # → ~/.local/bin/ (dotctl, kitty-theme, zap, pack, ...)
 └── xdg/
-    └── dot-config/
+    └── .config/
         └── user-dirs.dirs  # → ~/.config/user-dirs.dirs
 ```
 
@@ -50,13 +50,12 @@ dotfiles/
 
 Rules:
 
-- Do **not** create a dotfile as `.foo` in this repo.
-- Prefix it with `dot-` instead: `dot-bashrc`, `dot-config/`, `dot-inputrc`, etc.
-- This prefix is translated to a leading `.` by Stow's `--dotfiles` option and is what makes
-  the files visible in a normal `ls` (and editable in tools that hide dotfiles).
-- Directories are also prefixed, e.g. `dot-config/niri` becomes `~/.config/niri`.
-- The `dot-` prefix applies at every level, not just the top: `dot-local/dot-share/foo`
-  becomes `~/.local/share/foo`.
+- Store dotfiles under their real names, including the leading dot: `.bashrc`,
+  `.config/`, `.inputrc`, etc.
+- The leading dot is what Stow links into `$HOME`; `--dotfiles` is **not** used.
+- Directories keep their dot too, e.g. `.config/niri` becomes `~/.config/niri`.
+- This applies at every level: mirror the real tree exactly, e.g. `scripts/.local/bin/foo`
+  becomes `~/.local/bin/foo` (only the leading-dot entries are hidden).
 - Keep the package name free of the prefix (e.g. `bash`, `kitty`, `niri`), so it can be used
   directly as the `stow` argument.
 - Host-specific or optional bundles get their own package (e.g. `work`, `linux`, `macos`);
@@ -64,7 +63,7 @@ Rules:
 
 ## Scripts
 
-Repo-management executables live in the `scripts` package under `scripts/dot-local/bin/`,
+Repo-management executables live in the `scripts` package under `scripts/.local/bin/`,
 which Stow links into `~/.local/bin` (already on `PATH`). They must keep working when invoked
 through their installed symlink; resolve the script path before deriving the repository root
 (as `dotctl` does).
@@ -86,22 +85,21 @@ new file.
 
 ## Installing / refreshing
 
-Always pass both `--dotfiles` and `--no-folding`. Without `--dotfiles`, Stow would create
-literal `dot-*` symlinks. Without `--no-folding`, Stow may fold whole directories and tools
-would write their runtime files into the repository.
+Always pass `--no-folding`. Without it, Stow may fold whole directories and tools would write
+their runtime files into the repository.
 
 ```sh
 # from this repository
-stow --dotfiles --no-folding --target="$HOME" <package>
-stow --dotfiles --no-folding --target="$HOME" --restow <package>   # refresh after moving files
-stow --dotfiles --no-folding --target="$HOME" --delete <package>   # remove symlinks
-stow --dotfiles --no-folding --target="$HOME" --simulate <package> # dry run
+stow --no-folding --target="$HOME" <package>
+stow --no-folding --target="$HOME" --restow <package>   # refresh after moving files
+stow --no-folding --target="$HOME" --delete <package>   # remove symlinks
+stow --no-folding --target="$HOME" --simulate <package> # dry run
 ```
 
 Install everything at the top level with:
 
 ```sh
-stow --dotfiles --no-folding --target="$HOME" */
+stow --no-folding --target="$HOME" */
 ```
 
 (`*/` expands to package names only; `AGENTS.md` and `README.md` are skipped by the glob.
@@ -139,9 +137,9 @@ Never commit files that tools create at runtime. Known cases:
 Before committing, verify the affected package:
 
 ```sh
-bash -n scripts/dot-local/bin/*                        # shell syntax
-niri validate --config niri/dot-config/niri/config.kdl # niri config
-dotctl list <package>                                  # expected status
+bash -n scripts/.local/bin/*                          # shell syntax
+niri validate --config niri/.config/niri/config.kdl   # niri config
+dotctl list <package>                                 # expected status
 ```
 
 Also confirm the installed files are symlinks into this repository, not copies.
@@ -154,8 +152,8 @@ Also confirm the installed files are symlinks into this repository, not copies.
 
 ## Conventions for changes
 
-- Adding a dotfile: create it under the owning package with the `dot-` prefix, never write
-  directly into `$HOME`.
+- Adding a dotfile: create it under the owning package with its real name (leading dot
+  included, e.g. `.config/foo`), never write directly into `$HOME`.
 - Preserve executable bits and file modes; Stow symlinks the original file.
 - Stow refuses to overwrite existing real files in the target. When replacing a file that
   already exists in `$HOME`, move it into the repo first, then `--restow`. `--adopt` can move
