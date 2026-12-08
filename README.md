@@ -29,7 +29,7 @@ Examples:
 ```sh
 # symlink dotctl and other scripts into ~/.local/bin
 
-> ./scripts/.local/bin/dotctl link scripts
+> ./bin/.local/bin/dotctl link bin
 
 # example: link every package
 

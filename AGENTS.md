@@ -36,7 +36,7 @@ dotfiles/
 ├── nvim/
 │   └── .config/
 │       └── nvim/           # → ~/.config/nvim/ (init.lua, lua/config/*.lua, lsp/*.lua)
-├── scripts/
+├── bin/
 │   └── .local/
 │       └── bin/            # → ~/.local/bin/ (dotctl, kitty-theme, zap, pack, ...)
 └── xdg/
@@ -54,7 +54,7 @@ Rules:
   `.config/`, `.inputrc`, etc.
 - The leading dot is what Stow links into `$HOME`; `--dotfiles` is **not** used.
 - Directories keep their dot too, e.g. `.config/niri` becomes `~/.config/niri`.
-- This applies at every level: mirror the real tree exactly, e.g. `scripts/.local/bin/foo`
+- This applies at every level: mirror the real tree exactly, e.g. `bin/.local/bin/foo`
   becomes `~/.local/bin/foo` (only the leading-dot entries are hidden).
 - Keep the package name free of the prefix (e.g. `bash`, `kitty`, `niri`), so it can be used
   directly as the `stow` argument.
@@ -63,7 +63,7 @@ Rules:
 
 ## Scripts
 
-Repo-management executables live in the `scripts` package under `scripts/.local/bin/`,
+Repo-management executables live in the `bin` package under `bin/.local/bin/`,
 which Stow links into `~/.local/bin` (already on `PATH`). They must keep working when invoked
 through their installed symlink; resolve the script path before deriving the repository root
 (as `dotctl` does).
@@ -80,7 +80,7 @@ dotctl list [package]...   # show packages and whether they are linked
 `unlink` removes the symlinks, but with `--no-folding` Stow leaves the target directories
 behind; remove any empty ones manually if you want a clean uninstall.
 
-After adding or renaming a script, run `dotctl link scripts` so `~/.local/bin` points at the
+After adding or renaming a script, run `dotctl link bin` so `~/.local/bin` points at the
 new file.
 
 ## Installing / refreshing
@@ -137,7 +137,7 @@ Never commit files that tools create at runtime. Known cases:
 Before committing, verify the affected package:
 
 ```sh
-bash -n scripts/.local/bin/*                          # shell syntax
+bash -n bin/.local/bin/*                              # shell syntax
 niri validate --config niri/.config/niri/config.kdl   # niri config
 dotctl list <package>                                 # expected status
 ```

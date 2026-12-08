@@ -11,7 +11,7 @@ set -euo pipefail
 # Resolve symlinks so this works when invoked from PATH as well as in-place.
 script_path="$(readlink -f -- "${BASH_SOURCE[0]}")"
 
-# Repository root, three levels up from scripts/.local/bin.
+# Repository root, three levels up from bin/.local/bin.
 repo_dir="$(cd -- "$(dirname -- "$script_path")/../../.." && pwd)"
 
 # stow target; override with STOW_TARGET if needed.
