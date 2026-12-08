@@ -3,7 +3,7 @@ binds {
 
     Mod+Shift+ESCAPE               { show-hotkey-overlay; }
 
-    Mod+Return                     { spawn "kitty"; }
+    Mod+Return                     { spawn "ghostty"; }
     Mod+D                          { spawn-sh "noctalia msg panel-toggle launcher"; }
     Mod+S                          { spawn-sh "noctalia msg panel-toggle control-center"; }
 
