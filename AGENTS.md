@@ -25,6 +25,9 @@ dotfiles/
 │   └── .inputrc            # → ~/.inputrc
 ├── editorconfig/
 │   └── .editorconfig       # → ~/.editorconfig
+├── ghostty/
+│   └── .config/
+│       └── ghostty/        # → ~/.config/ghostty/ (config.ghostty)
 ├── kitty/
 │   └── .config/
 │       └── kitty/          # → ~/.config/kitty/

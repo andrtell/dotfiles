@@ -9,6 +9,7 @@ return {
         "bash",
         "bin",
         "editorconfig",
+        "ghostty",
         "kitty",
         "mpv",
         "niri",
