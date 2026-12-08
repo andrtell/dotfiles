@@ -1,51 +1,47 @@
 # Dotfiles
 
-Personal configuration files, managed with [GNU Stow](https://www.gnu.org/software/stow/).
+Personal configuration files, managed with [lnko](https://github.com/Owloops/lnko).
 
-## GNU Stow
+## lnko
 
-On Arch Linux:
-
-```sh
-sudo pacman -S stow
-```
-
-Example use:
+lnko is a lightweight, Stow-like symlink manager. On Arch Linux, install the standalone
+binary:
 
 ```sh
-# Example: create symlinks for files in the package bash
-
-> stow --no-folding --target="$HOME" bash
+curl -fsSL https://raw.githubusercontent.com/Owloops/lnko/main/install.sh | bash
 ```
 
-## Scripts
-
-This repo comes with a few utility scripts.
-
-`dotctl` is a small wrapper around GNU Stow:
-
-Examples:
+Alternatively, install it with LuaRocks:
 
 ```sh
-# symlink dotctl and other scripts into ~/.local/bin
-
-> ./bin/.local/bin/dotctl link bin
-
-# example: link every package
-
-> dotctl link-all
-
-# example: remove a package's symlinks
-
-> dotctl unlink bash
-
-# example: list repo packages
-
-> dotctl list
+luarocks --local install lnko
 ```
 
-`kitty-theme` pick a kitty theme.
+All settings live in [`.lnkorc`](.lnkorc): it targets `$HOME`, disables directory folding,
+and lists the default packages. Run lnko from the repository root.
 
-`tp-toggle` toggles the laptop touchpad via niri.
+```sh
+# link every package listed in .lnkorc
+> lnko link
+
+# link specific packages
+> lnko link bash niri
+
+# remove a package's symlinks
+> lnko unlink bash
+
+# show what is linked
+> lnko status
+
+# remove orphaned symlinks
+> lnko clean
+```
+
+## Utility scripts
+
+The `bin` package installs helper scripts into `~/.local/bin`:
+
+- `kitty-theme` picks a kitty theme.
+- `tp-toggle` toggles the laptop touchpad via niri.
 
 See [`AGENTS.md`](AGENTS.md) for detailed conventions.

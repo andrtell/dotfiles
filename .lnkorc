@@ -1,0 +1,18 @@
+-- lnko configuration for this dotfiles repository.
+-- Run lnko from the repository root so this file is found.
+return {
+    dir = ".",
+    target = "~",
+    no_folding = true,
+    ignore = { ".git", "*~", "*.swp", "*.swo", "*.bak", "*.orig", "*.rej" },
+    packages = {
+        "bash",
+        "bin",
+        "editorconfig",
+        "kitty",
+        "mpv",
+        "niri",
+        "nvim",
+        "xdg",
+    },
+}
